@@ -120,10 +120,14 @@ def pill(t,ic,k='v',i=0):
         s.style('.bs{animation:bs 7s ease-in-out infinite}@keyframes bs{0%%,55%%{transform:translateX(-90px)}80%%,100%%{transform:translateX(%dpx)}}'%(W+60)); s.add(f'<g clip-path="url(#bt)"><path class="bs" style="animation-delay:{i*.25:.2f}s" d="M18 4h30l-18 50h-30Z" fill="#fff" opacity=".18"/></g>')
         (s.icon if ic in ICON else lambda *a:sym(s,*a))(ic,20,18,22,C['chipt']); s.text(52,35.5,t,w=600,size=18,fill=C['chipt']); return s
     return f
-def tongue(t):
-    """The heading of a language block; the browser draws the little triangle before it."""
+def half(t,on,right):
+    """One half of the language switch; the current language has a tick."""
     def f(T):
-        W=round(44+width(t,'Onest',600,17)+20); s=Svg(W+2,56,t); C=T['v']; s.add(f'<rect x="1" y="9" width="{W}" height="38" rx="19" fill="{C["chip"]}"/>'); sym(s,'globe',14,18,20,C['chipt']); s.text(42,34,t,w=600,size=17,fill=C['chipt']); return s
+        W=round((44 if on else 22)+width(t,'Onest',600,17)+24); s=Svg(W,46,t); C=T['v']; q=f'M{W-1} 1' if not right else 'M1 1'
+        d=f'M{W} 1H23A22 22 0 0 0 23 45H{W}' if not right else f'M0 1H{W-23}A22 22 0 0 1 {W-23} 45H0'
+        s.add(f'<path d="{d}" fill="{C["chip"] if on else "none"}" stroke="{C["chip"] if T["dark"] else T["line"]}" stroke-width="2"/>')
+        if on: sym(s,'check',18,13,20,C['chipt'])
+        s.text(44 if on else 22,29,t,w=600,size=17,fill=C['chipt'] if on else T['soft']); return s
     return f
 def claude(T,m=False):
     BG,CREAM='#D97757','#F0EEE6'; CARD,INK,SOFT,LAB,TERM=('#30302E','#FAF9F5','#C9C6BC','#E08A6B','#1F1E1D') if T['dark'] else ('#F0EEE6','#1F1E1D','#55534C','#A84B2B','#262624')
@@ -153,7 +157,7 @@ def gear(T,m=False):
     s.rect(14+3*16.3+16.3,217,45,8.5,3,K['acc']); s.rect(204,184,34,50,17,K['chip']); s.rect(218.5,193,5,13,2.5,K['acc'],' class="wl"'); s.add('</g>'); return s
 def build(lang):
     global OUT; kit.LANG=lang; A='assets/en' if lang=='en' else 'assets'; OUT=f'{ROOT}/out/{A}'; os.makedirs(OUT,exist_ok=True)
-    save('lang',tongue({'ru':'Русский','en':'English'}[lang]))
+    save('lang-ru',half('Русский',lang=='ru',False)); save('lang-en',half('English',lang=='en',True))
     save('hero',hero,True); save('stack',stack,True); save('h-projects',heading('Проекты')); save('h-more',heading('Ещё')); save('claude',claude,True); save('gear',gear,True)
     for n,*a in PRO: save('p-'+n,pcard(*a),True)
     LINKS=[('site','Сайт','globe','c','https://mywisp.uk/'),('shop','Кабинет','cart','c','https://shop.mywisp.uk/'),('bot','Telegram-бот','telegram','c','https://t.me/vpnwispbot'),('status','Статус серверов','pulse','c','https://kuma.mywisp.uk/status/wisp')]
@@ -167,12 +171,12 @@ def build(lang):
     def pic_(n,alt,w): return '<picture>'+(f'<source media="(max-width: 600px)" srcset="{A}/{n}-phone.svg">' if n in PH else '')+f'<source media="(prefers-color-scheme: dark)" srcset="{A}/{n}-dark.svg"><img src="{A}/{n}-light.svg" {w} alt="{tr(alt)}"></picture>'
     row=lambda L:''.join(f'<a href="{u}">{pic("l-"+n,t,"")}</a>' for n,t,i,k,u in L)
     URL={'wisp':'https://mywisp.uk/','pixelos':G+'pixelos-alioth','batteryhub':G+'BatteryHub-Ping'}
-    R=[pic('hero','Kimberly. Держу серверы и свой VPN, собираю Android из исходников'),pic('stack','Технический стек и навыки, ниже то же самое текстом'),'@@DETAILS@@','<a href="https://claude.com/claude-code">'+pic('claude','Любимый инструмент: Claude Code. Эту страницу и большинство моих проектов мы сделали вместе')+'</a>',pic('h-projects','Проекты','')]
+    R=['<p align="right">'+''.join(f'<a href="{u}">{pic("lang-"+n,t,"")}</a>' for n,t,u in (('ru','Русский','https://github.com/KimberlyWay'),('en','English',G+'KimberlyWay/blob/main/README.en.md')))+'</p>',pic('hero','Kimberly. Держу серверы и свой VPN, собираю Android из исходников'),pic('stack','Технический стек и навыки, ниже то же самое текстом'),'@@DETAILS@@','<a href="https://claude.com/claude-code">'+pic('claude','Любимый инструмент: Claude Code. Эту страницу и большинство моих проектов мы сделали вместе')+'</a>',pic('h-projects','Проекты','')]
     for n,k,l,*_ in PRO:
         R.append(f'<a href="{URL[n]}">{pic("p-"+n,l)}</a>')
         if n=='wisp': R.append(row(LINKS))
     R+=[pic('h-more','Ещё',''),row(MORE),pic('gear',tr('Моё железо')+': '+', '.join(tr(g[0]) for g in GEAR)),pic('activity','Мой месяц на GitHub: календарь, где яркость дня показывает число правок'),'@@CREDITS@@']
-    E='.en' if lang=='en' else ''; body='\n\n'.join(R).replace('@@DETAILS@@',open(f'{D}/details{E}.md',encoding='utf-8').read().strip()).replace('@@CREDITS@@',open(f'{D}/credits{E}.md',encoding='utf-8').read().strip())
-    # blocks with one name close each other, so the language changes right on the profile page
-    return f'<details name="lang"{" open" if lang=="ru" else ""}>\n<summary>'+pic('lang',{'ru':'Русский','en':'English'}[lang],'align="middle"')+f'</summary>\n\n{body}\n\n</details>\n'
-open(f'{ROOT}/out/README.md','w',encoding='utf-8',newline='\n').write(build('en')+'\n'+build('ru'))
+    E='.en' if lang=='en' else ''
+    open(f'{ROOT}/out/README{E}.md','w',encoding='utf-8',newline='\n').write(('\n\n'.join(R)+'\n').replace('@@DETAILS@@',open(f'{D}/details{E}.md',encoding='utf-8').read().strip()).replace('@@CREDITS@@',open(f'{D}/credits{E}.md',encoding='utf-8').read().strip()))
+    print({f:os.path.getsize(f'{OUT}/{f}')//1024 for f in sorted(os.listdir(OUT)) if 'dark' in f or 'phone' in f})
+for lang in ('ru','en'): build(lang)

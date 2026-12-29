@@ -1,6 +1,6 @@
 Карточки профиля рисуются здесь.
 
-- `make.py`: все карточки и `README.md` с обеими версиями, русской и английской, результат в папке `out`. Русские тексты там же и в `details.md`, `credits.md`, английские в `en.py`, `details.en.md`, `credits.en.md`.
+- `make.py`: все карточки и обе страницы, `README.md` и `README.en.md`, результат в папке `out`. Русские тексты там же и в `details.md`, `credits.md`, английские в `en.py`, `details.en.md`, `credits.en.md`.
 - `activity.py`: календарь активности за месяц. Его перерисовывает задание `.github/workflows/activity.yml` и кладёт в ветку `output`.
 - Нужны `uharfbuzz`, `fonttools`, `materialyoucolor` и `pillow`.
 
