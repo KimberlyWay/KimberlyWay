@@ -1,0 +1,37 @@
+name: Месяц на GitHub
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cards/**', '.github/workflows/activity.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: activity
+  cancel-in-progress: true
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install uharfbuzz==0.57.0 fonttools==4.69.1 materialyoucolor==3.1.2
+      - run: python cards/activity.py out
+      - name: Put the cards into the branch "output"
+        run: |
+          cd out
+          git init -q -b output
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Месяц на GitHub'
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" output
+      - name: Keep the schedule alive (GitHub pauses it after 60 quiet days)
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/activity.yml/enable"

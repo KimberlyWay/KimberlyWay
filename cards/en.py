@@ -1,0 +1,20 @@
+# English wording for every line on the cards; the build stops if one is missing
+EN={
+'Русский':'Русский','English':'English',
+'Kimberly. Держу серверы и свой VPN, собираю Android из исходников':'Kimberly. I run servers and my own VPN and build Android from source',
+'Держу серверы и свой VPN,':'I run servers and my own VPN','собираю Android из исходников':'and build Android from source',
+'Технический стек и навыки':'Tech stack and skills','Технический стек и навыки, ниже то же самое текстом':'Tech stack and skills, the same in text below',
+'Сети и VPN':'Networks and VPN','У каждой страны два пути, прямой и запасной. Если прямой пропал, соединение само уходит на запасной.':'Every country has two routes, direct and backup. If the direct one drops, the connection moves to the backup by itself.',
+'sysctl и BBR':'sysctl and BBR','DNS и IPv6':'DNS and IPv6','Маршрутизация':'Routing',
+'Linux и серверы':'Linux and servers','Панель, бот, сайт и ноды живут в Docker. Вход только по ключам, копии по расписанию уходят в облако.':'The panel, bot, website and nodes live in Docker. Sign-in is by keys only, backups go to the cloud on a schedule.','UFW и Fail2ban':'UFW and Fail2ban',
+'Android и ядро':'Android and kernel','Собираю PixelOS для своего POCO F3 и добавляю то, чего не хватало: любимые цвета, камеру, обновления по воздуху.':'I build PixelOS for my POCO F3 and add what it was missing: favorite colors, the camera, over-the-air updates.','Ядро Linux':'Linux kernel','OTA-дельты':'Delta updates',
+'Код и железо':'Code and hardware','Код пишет Claude. С меня идеи, проверка на живом железе и правки, пока не станет как надо.':'Claude writes the code. I bring ideas, test on real hardware and ask for fixes until it feels right.',
+'WISP: VPN-сервис':'WISP: a VPN service','VPN-сервис на основе Remnawave: ноды, бот, личный кабинет и сайт.':'A VPN service based on Remnawave: nodes, a bot, user accounts and a website.','стран':'countries','до 9':'up to 9','устройств на ключ':'devices per key','пути на страну':'routes per country','Открыть сайт':'Open website',
+'PixelOS для POCO F3':'PixelOS for POCO F3','Личная сборка на основе PixelOS. Обновления весят мегабайты, а не гигабайты.':'A personal build based on PixelOS. Updates take megabytes, not gigabytes.','№ 27':'No. 27','сборка':'build','правки в коде':'code changes','репозиториев':'repositories','Смотреть на GitHub':'View on GitHub',
+'Ping для BatteryHub':'Ping for BatteryHub','Дополнение к программе от ferloom: пинг серверов прямо на панели задач Windows.':'An add-on for the app by ferloom: server ping right on the Windows taskbar.','с этой версии официальное':'official since this version','языка':'languages',
+'Проекты':'Projects','Ещё':'More','Сайт':'Website','Кабинет':'Account','Telegram-бот':'Telegram bot','Статус серверов':'Server status','sysctl для VPN-нод':'sysctl for VPN nodes','Монитор сервера':'Server monitor','Правила Mihomo':'Mihomo rules',
+'Любимый инструмент: Claude Code':'Favorite tool: Claude Code','Любимый инструмент':'Favorite tool','Любимый инструмент: Claude Code. Эту страницу и большинство моих проектов мы сделали вместе':'Favorite tool: Claude Code. We made this page and most of my projects together',
+'Помогает с кодом, серверами и сборками Android. Эту страницу и большинство моих проектов мы сделали вместе.':'Helps with code, servers and Android builds. We made this page and most of my projects together.','Узнать больше':'Learn more','сделай красиво':'make it pretty','Делаю…':'Working…','Готово, принимай':'Done, have a look',
+'Моё железо':'My hardware','Здесь всё собирается, а иногда и ломается.':'Everything gets built here, and sometimes broken.','32 ГБ памяти':'32 GB of RAM','Windows 11 и Arch':'Windows 11 and Arch',
+'Мой месяц на GitHub':'My month on GitHub','Месяц на GitHub':'Month on GitHub','Мой месяц на GitHub: календарь, где яркость дня показывает число правок':'My month on GitHub: a calendar where a brighter day means more contributions',
+'за лучший день':'on the best day','Меньше':'Less','Больше':'More','Пн':'Mon','Вт':'Tue','Ср':'Wed','Чт':'Thu','Пт':'Fri','Сб':'Sat','Вс':'Sun'}
