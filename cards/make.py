@@ -141,7 +141,7 @@ def claude(T,m=False):
     s.defs.append(f'<clipPath id="tm"><rect x="{a}" y="{b}" width="{w-8}" height="{h}"/></clipPath>')
     s.add(f'<g clip-path="url(#tm)"><g class="ty"><rect x="{a+44+e:.1f}" y="{k-20}" width="{e+20:.0f}" height="28" fill="{TERM}"/><rect class="cu" x="{a+50+e:.0f}" y="{k-15}" width="9" height="19" fill="{CREAM}"/></g></g>')
     s.add('<g class="wk"><g class="st">'); s.icon('claude',a+22,k+(25 if m else 31),30,BG); s.add('</g>'); s.text(a+64,k+(47 if m else 53),'Делаю…',n='Mono',w=500,size=18,fill=BG); s.add('</g><g class="ok">'); s.icon('claude',a+22,k+(25 if m else 31),30,BG); s.text(a+64,k+(47 if m else 53),'Готово, принимай',n='Mono',w=500,size=18,fill=CREAM); s.add('</g>'); return s
-GEAR=[('Ryzen 5 5600X','chip'),('RTX 3060 Ti','gpu'),('32 ГБ памяти','ram'),('Windows 11 и Arch','pc'),('POCO F3','phone'),('Rainy 75 Pro','keyboard'),('WAIZOWL OGM PRO V2','mouse'),('Wacom CTL-480','tablet')]
+GEAR=[('Ryzen 5 5600X','chip'),('RTX 3060 Ti','gpu'),('32 ГБ памяти','ram'),('MSI MAG 255XF','monitor'),('Windows 11 и Arch','pc'),('POCO F3','phone'),('Pixel Watch','watch'),('Pixel Buds Pro','earbuds'),('Rainy 75 Pro','keyboard'),('WAIZOWL OGM PRO V2','mouse'),('ESPTIGER Lotus','mousepad'),('Wacom CTL-480','tablet'),('Logitech G PRO X 2 LIGHTSPEED','headset')]
 def gear(T,m=False):
     W,A,x,mw=(480,250,26,430) if m else (900,0,38,500); d='Здесь всё собирается, а иногда и ломается.'; n=len(wrap(d,'Onest',500,19,mw)); top=A+102+(n-1)*28+24
     H=round(flow(None,0,top,mw,GEAR,0,0)+34); s=Svg(W,H,'Моё железо'); s.defs.append('<clipPath id="scr"><rect x="0" y="0" width="236" height="138" rx="12"/></clipPath>'); s.rect(0,0,W,H,40,T['card'])
