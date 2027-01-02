@@ -162,7 +162,7 @@ def build(lang):
     for n,*a in PRO: save('p-'+n,pcard(*a),True)
     LINKS=[('site','Сайт','globe','c','https://mywisp.uk/'),('shop','Кабинет','cart','c','https://shop.mywisp.uk/'),('bot','Telegram-бот','telegram','c','https://t.me/vpnwispbot'),('status','Статус серверов','pulse','c','https://kuma.mywisp.uk/status/wisp')]
     G='https://github.com/KimberlyWay/'
-    MORE=[('sysctl','sysctl для VPN-нод','speed','v',G+'Optimized-sysctl-for-VPN-nodes'),('sysmon','Монитор сервера','pulse','v',G+'sys-monitor'),('rules','Правила Mihomo','route','v',G+'mihomo-rule-sets'),('status2','Animated Status','code','v',G+'BetterDiscord-Animated-Status'),('tones','ShipTones','music','v','https://github.com/shipkovivan250-cmd/ShipTones')]
+    MORE=[('sysctl','sysctl для VPN-нод','speed','v',G+'Optimized-sysctl-for-VPN-nodes'),('sysmon','Монитор сервера','pulse','v',G+'sys-monitor'),('rules','Правила Mihomo','route','v',G+'mihomo-rule-sets'),('status2','Animated Status','code','v',G+'BetterDiscord-Animated-Status')]
     for L in (LINKS,MORE):
         for j,(n,t,i,k,u) in enumerate(L): save('l-'+n,pill(t,i,k,j))
     PH={'hero','stack','claude','gear','activity'}|{'p-'+p[0] for p in PRO}
